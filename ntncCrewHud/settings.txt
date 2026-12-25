@@ -16,7 +16,7 @@ Flashing = true
 
 # Stop bar size (int)
 BarWidth = 20
-BarScale = 75
+BarScale = 50
 
 # UI visibility (float)
 Opacity = 0.8

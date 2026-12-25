@@ -82,8 +82,6 @@ namespace ntncCrewHud
                 Enohara, EnoharaSignal, Daidoji, Fujie, Mizukoshi,
                 Takamizawa, Hinomori, Okumineguchi, NishiAkayama, Akayamacho };
 
-            BmBar = new Bitmap(BarWidth, this.Height);
-
             pictureBoxPlatform.Width = CellWidth * 6;
             BmPlatform = new Bitmap(pictureBoxPlatform.Width, pictureBoxPlatform.Height);
 
@@ -95,6 +93,7 @@ namespace ntncCrewHud
 
             InitSettings();
             ApplySettings();
+            SetupStopbar();
 
             TrainCrewInput.Init();
         }
@@ -622,10 +621,16 @@ namespace ntncCrewHud
             }
         }
 
-        private void Form1_SizeChanged(object sender, EventArgs e)
+        private void SetupStopbar()
         {
             BmBar = new Bitmap(BarWidth, this.Height);
+            pictureBoxBar.Location = new Point(this.Width - BarWidth, 0);
             pictureBoxBar.Height = this.Height;
+        }
+
+        private void Form1_SizeChanged(object sender, EventArgs e)
+        {
+            SetupStopbar();
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
